@@ -1,0 +1,88 @@
+{
+  "projectType": "cli-tool",
+  "projectName": "Claude Code",
+  "projectDescription": "An AI-powered CLI tool that lets you interact with Claude directly from your terminal to perform software engineering tasks like editing files, running commands, searching codebases, and managing git workflows.",
+  "theme": "luma",
+  "primaryColor": "#848c8e",
+  "lightColor": "#11161e",
+  "darkColor": "#cfd0d2",
+  "navigation": {
+    "tabs": [
+      {
+        "tab": "Documentation",
+        "groups": [
+          {
+            "group": "Get Started",
+            "pages": ["introduction", "quickstart", "installation"]
+          },
+          {
+            "group": "Core Usage",
+            "pages": ["usage/interactive-mode", "usage/non-interactive-mode", "usage/session-management"]
+          },
+          {
+            "group": "Configuration",
+            "pages": ["configuration/settings", "configuration/permissions", "configuration/memory-skills"]
+          },
+          {
+            "group": "Integrations",
+            "pages": ["integrations/mcp-servers", "integrations/ide-setup", "integrations/github-actions"]
+          },
+          {
+            "group": "Advanced",
+            "pages": ["advanced/hooks", "advanced/agents-swarms", "advanced/enterprise", "advanced/troubleshooting"]
+          }
+        ]
+      },
+      {
+        "tab": "Command Reference",
+        "groups": [
+          {
+            "group": "Commands",
+            "pages": ["commands/overview", "commands/config", "commands/mcp", "commands/memory", "commands/session", "commands/plugin"]
+          },
+          {
+            "group": "Tools",
+            "pages": ["tools/overview", "tools/bash", "tools/file-operations", "tools/web-search", "tools/agent"]
+          }
+        ]
+      }
+    ]
+  },
+  "keyFeatures": [
+    "Interactive terminal REPL for AI-assisted software engineering",
+    "File editing and creation with BashTool, FileReadTool, FileWriteTool, FileEditTool",
+    "Web search and web fetching capabilities",
+    "MCP (Model Context Protocol) server integration for extensibility",
+    "Multi-agent and swarm task execution",
+    "Session management with conversation history and resume",
+    "Hooks system for customizing behavior at key lifecycle points",
+    "Permission modes including auto-approval and sandboxing",
+    "Plugin system for extending functionality",
+    "GitHub Actions integration for CI/CD workflows",
+    "LSP (Language Server Protocol) integration for IDE-like code intelligence",
+    "Voice input support",
+    "Memory and skills system for persistent context"
+  ],
+  "publicApiSurface": [
+    "claude (CLI entrypoint, bin: cli.js)",
+    "claude -p / --print <prompt> (non-interactive headless mode)",
+    "claude --model <model> (model selection)",
+    "claude --permission-mode <mode> (permission control)",
+    "claude config (configuration management)",
+    "claude mcp (MCP server management)",
+    "claude memory (memory/CLAUDE.md management)",
+    "claude session (session listing and management)",
+    "claude resume (resume previous sessions)",
+    "claude hooks (lifecycle hooks configuration)",
+    "claude plugin (plugin install/manage)",
+    "claude doctor (diagnostics)",
+    "claude version (version info)",
+    "claude init (project initialization)",
+    "claude commit (git commit workflow)",
+    "BashTool, FileReadTool, FileWriteTool, FileEditTool, GlobTool, GrepTool",
+    "WebSearchTool, WebFetchTool",
+    "AgentTool (sub-agent spawning)",
+    "TodoWriteTool (task management)",
+    "MCPTool (MCP server tool calls)"
+  ]
+}

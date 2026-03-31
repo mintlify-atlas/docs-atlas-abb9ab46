@@ -1,0 +1,193 @@
+---
+title: Permissions
+description: Understand and configure how Claude Code requests and manages tool permissions, directory access, and sandbox execution.
+---
+
+Claude Code's permission system controls which tools Claude can invoke, what shell commands it can run, and which directories it can access. You can configure permissions statically in settings files, dynamically during a session, and via enterprise policy.
+
+## What permissions control
+
+Every tool invocation goes through a permission check before executing. The check result is one of:
+
+- **allow** — the operation proceeds without prompting
+- **ask** — Claude pauses and asks you to approve or deny
+- **deny** — the operation is blocked
+
+Permissions apply to named tools (e.g. `Bash`, `FileEdit`, `FileRead`, `WebFetch`) and can be scoped to specific command prefixes or patterns within a tool.
+
+## Permission modes
+
+The active permission mode determines the default behavior when no explicit allow/deny rule matches.
+
+| Mode | Behavior |
+|------|----------|
+| `default` | Claude prompts for approval on potentially impactful tool use |
+| `acceptEdits` | File edits are auto-accepted; other tools still prompt |
+| `plan` | Claude explains what it intends to do, but does not execute tools |
+| `bypassPermissions` | All tools are allowed without prompting |
+| `dontAsk` | All tools are allowed without prompting |
+
+<Warning>
+`bypassPermissions` and `dontAsk` allow Claude to run any tool without confirmation. Use these modes only in trusted, controlled environments. The `disableBypassPermissionsMode` enterprise setting can prevent users from entering these modes.
+</Warning>
+
+### Setting the default mode
+
+Set `permissions.defaultMode` in any settings file to establish a default for that scope:
+
+```json .claude/settings.json
+{
+  "permissions": {
+    "defaultMode": "acceptEdits"
+  }
+}
+```
+
+### The `--permission-mode` flag
+
+Override the permission mode for a single session at launch:
+
+```bash
+claude --permission-mode acceptEdits
+claude --permission-mode bypassPermissions
+```
+
+## Interactive approval
+
+When Claude needs to use a tool and no rule covers it, it pauses and shows you what it wants to do. You can:
+
+- **Approve once** — allow this specific invocation
+- **Approve always** — add a permanent allow rule for this tool or command
+- **Deny** — block this invocation
+- **Deny always** — add a permanent deny rule
+
+Choices saved as "always" are written to a settings file. Claude will ask you which scope to save to (user, project, or local).
+
+## The `claude permissions` command
+
+Run `/permissions` (also aliased as `/allowed-tools`) inside a session to open the interactive permission rule manager. This UI lets you view, add, and remove allow/deny/ask rules across all settings sources without manually editing JSON files.
+
+## Allow and deny rules in settings
+
+Add `permissions.allow` and `permissions.deny` arrays to any settings file to create persistent rules.
+
+### Rule format
+
+Rules are strings in the form `ToolName` or `ToolName(pattern)`:
+
+- `Bash` — matches all Bash invocations
+- `Bash(git:*)` — matches any Bash command starting with `git `
+- `FileEdit` — matches all file edit operations
+- `FileRead(src/*)` — matches file reads under `src/`
+
+```json .claude/settings.json
+{
+  "permissions": {
+    "allow": [
+      "Bash(git:*)",
+      "Bash(npm run:*)",
+      "FileEdit",
+      "FileRead"
+    ],
+    "deny": [
+      "Bash(rm -rf:*)"
+    ],
+    "ask": [
+      "WebFetch"
+    ]
+  }
+}
+```
+
+### Rule sources and precedence
+
+Rules are loaded from all active settings sources and merged. The source of a rule is tracked for display in the UI:
+
+| Source | Display name |
+|--------|-------------|
+| `userSettings` | User settings |
+| `projectSettings` | Shared project settings |
+| `localSettings` | Project local settings |
+| `flagSettings` | Command line arguments |
+| `policySettings` | Enterprise managed settings |
+
+Deny rules always take precedence over allow rules.
+
+### `allowManagedPermissionRulesOnly`
+
+When set to `true` in managed settings, only permission rules from managed settings are respected. User, project, local, and CLI argument rules are ignored. This is an enterprise policy option.
+
+## Directory access
+
+By default, Claude Code can read and write files within the current working directory. Use `permissions.additionalDirectories` to grant access to directories outside the working directory:
+
+```json
+{
+  "permissions": {
+    "additionalDirectories": [
+      "/shared/data",
+      "~/projects/shared-lib"
+    ]
+  }
+}
+```
+
+You can also add directories interactively during a session when Claude tries to access a path outside the current scope. Claude will prompt you to approve the path, and you can choose to save the addition to a settings file.
+
+<Note>
+Managed settings can also supply `additionalDirectories` to pre-grant access to shared locations for all users in an organization.
+</Note>
+
+## Sandbox mode
+
+When the `CLAUDE_CODE_USE_SANDBOX` environment variable is set, the Bash tool runs inside a sandbox runtime provided by `@anthropic-ai/sandbox-runtime`. The sandbox imposes configurable filesystem and network restrictions on shell commands.
+
+```bash
+CLAUDE_CODE_USE_SANDBOX=1 claude
+```
+
+Sandbox configuration can also be placed in settings under the `sandbox` key. The sandbox adapter integrates with Claude Code's settings system and supports the same per-source configuration as other settings.
+
+<Tip>
+Sandbox mode provides an additional security layer for automated or CI environments where you want shell commands contained, independent of Claude's permission rules.
+</Tip>
+
+## Enterprise policy limits
+
+Enterprise administrators can restrict the permission system through managed settings:
+
+<AccordionGroup>
+  <Accordion title="disableBypassPermissionsMode">
+    Prevent users from entering `bypassPermissions` mode. Set to `"disable"` in managed settings.
+
+    ```json managed-settings.json
+    {
+      "permissions": {
+        "disableBypassPermissionsMode": "disable"
+      }
+    }
+    ```
+  </Accordion>
+
+  <Accordion title="allowManagedPermissionRulesOnly">
+    When `true`, only permission rules defined in managed settings are applied. All user- and project-level rules are ignored.
+
+    ```json managed-settings.json
+    {
+      "allowManagedPermissionRulesOnly": true
+    }
+    ```
+  </Accordion>
+
+  <Accordion title="Managed allow/deny rules">
+    Place allow and deny rules directly in managed settings to enforce organization-wide tool policy. These rules merge with the managed permission rule set.
+
+    ```json managed-settings.json
+    {
+      "permissions": {
+        "deny": ["Bash(curl:*)", "WebFetch"]
+      }
+    }
+    ```
+  </Accordion>
+</AccordionGroup>

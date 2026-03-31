@@ -1,97 +1,75 @@
 ---
-title: "Introduction"
-description: "Welcome to the new home for your documentation"
+title: "Claude Code"
+description: "AI-powered software engineering directly from your terminal. Edit files, run commands, search codebases, and manage git workflows with Claude."
 ---
 
-## Setting up
+Claude Code is an interactive CLI tool that brings Anthropic's Claude AI directly into your development workflow. Ask Claude to understand your codebase, make edits, run terminal commands, handle entire git workflows, and much more — all from your terminal.
 
-Get your documentation site up and running in minutes.
-
-<Card
-  title="Start here"
-  icon="rocket"
-  href="/quickstart"
-  horizontal
->
-  Follow our three step quickstart guide.
-</Card>
-
-## Make it yours
-
-Design a docs site that looks great and empowers your users.
-
-<Columns cols={2}>
-  <Card
-    title="Edit locally"
-    icon="pen-to-square"
-    href="/development"
-  >
-    Edit your docs locally and preview them in real time.
+<CardGroup cols={2}>
+  <Card title="Quick Start" icon="rocket" href="/quickstart">
+    Get Claude Code installed and running your first session in minutes
   </Card>
-  <Card
-    title="Customize your site"
-    icon="palette"
-    href="/essentials/settings"
-  >
-    Customize the design and colors of your site to match your brand.
+  <Card title="Installation" icon="download" href="/installation">
+    Install via npm and configure authentication for your environment
   </Card>
-    <Card
-    title="Set up navigation"
-    icon="map"
-    href="/essentials/navigation"
-  >
-    Organize your docs to help users find what they need and succeed with your product.
+  <Card title="Interactive Mode" icon="terminal" href="/usage/interactive-mode">
+    Learn the interactive REPL and how to work with Claude effectively
   </Card>
-  <Card
-    title="API documentation"
-    icon="terminal"
-    href="/api-reference/introduction"
-  >
-    Auto-generate API documentation from OpenAPI specifications.
+  <Card title="Command Reference" icon="book" href="/commands/overview">
+    Browse every command, flag, and option available in Claude Code
   </Card>
-</Columns>
+</CardGroup>
 
-## Create beautiful pages
+## What Claude Code can do
 
-Everything you need to create world-class documentation.
+<CardGroup cols={3}>
+  <Card title="Edit Files" icon="file-pen">
+    Read, write, and edit files across your entire codebase with context-aware changes
+  </Card>
+  <Card title="Run Commands" icon="square-terminal">
+    Execute bash commands, run tests, and interact with your development environment
+  </Card>
+  <Card title="Search Code" icon="magnifying-glass">
+    Search with glob patterns and regex across large codebases instantly
+  </Card>
+  <Card title="Git Workflows" icon="code-branch">
+    Commit, create branches, manage PRs, and review diffs with AI assistance
+  </Card>
+  <Card title="Multi-Agent Tasks" icon="diagram-project">
+    Spawn parallel sub-agents to tackle complex multi-step engineering tasks
+  </Card>
+  <Card title="MCP Integration" icon="plug">
+    Connect external tools and data sources via Model Context Protocol servers
+  </Card>
+</CardGroup>
 
-<Columns cols={2}>
-  <Card
-    title="Write with MDX"
-    icon="pen-fancy"
-    href="/essentials/markdown"
-  >
-    Use MDX to style your docs pages.
-  </Card>
-  <Card
-    title="Code samples"
-    icon="code"
-    href="/essentials/code"
-  >
-    Add sample code to demonstrate how to use your product.
-  </Card>
-  <Card
-    title="Images"
-    icon="image"
-    href="/essentials/images"
-  >
-    Display images and other media.
-  </Card>
-  <Card
-    title="Reusable snippets"
-    icon="recycle"
-    href="/essentials/reusable-snippets"
-  >
-    Write once and reuse across your docs.
-  </Card>
-</Columns>
+## Get started
 
-## Need inspiration?
+<Steps>
+  <Step title="Install Claude Code">
+    Install the package globally via npm:
+    ```bash
+    npm install -g @anthropic-ai/claude-code
+    ```
+  </Step>
+  <Step title="Authenticate">
+    Run Claude Code and complete the OAuth login flow, or set your API key:
+    ```bash
+    claude
+    ```
+  </Step>
+  <Step title="Start your first session">
+    Navigate to your project directory and start asking Claude for help:
+    ```bash
+    cd my-project
+    claude "explain what this codebase does"
+    ```
+  </Step>
+  <Step title="Explore features">
+    Learn about [session management](/usage/session-management), [MCP servers](/integrations/mcp-servers), [hooks](/advanced/hooks), and more.
+  </Step>
+</Steps>
 
-<Card
-  title="See complete examples"
-  icon="stars"
-  href="https://mintlify.com/customers"
->
-  Browse our showcase of exceptional documentation sites.
-</Card>
+<Note>
+  Claude Code requires Node.js 18 or higher. For full setup instructions, see the [Installation guide](/installation).
+</Note>

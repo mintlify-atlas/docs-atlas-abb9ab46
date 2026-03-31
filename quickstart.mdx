@@ -1,80 +1,100 @@
 ---
 title: "Quickstart"
-description: "Start building awesome documentation in minutes"
+description: "Install Claude Code and run your first session in under five minutes."
 ---
 
-## Get started in three steps
+## Prerequisites
 
-Get your documentation site running locally and make your first customization.
+- **Node.js 18 or higher.** Check your version with `node --version`. [Download Node.js](https://nodejs.org) if needed.
+- A Claude account at [claude.ai](https://claude.ai), **or** an Anthropic API key.
 
-### Step 1: Set up your local environment
+## Install and authenticate
 
-<AccordionGroup>
-  <Accordion icon="copy" title="Clone your docs locally">
-    During the onboarding process, you created a GitHub repository with your docs content if you didn't already have one. You can find a link to this repository in your [dashboard](https://dashboard.mintlify.com).
-    
-    To clone the repository locally so that you can make and preview changes to your docs, follow the [Cloning a repository](https://docs.github.com/en/repositories/creating-and-managing-repositories/cloning-a-repository) guide in the GitHub docs.
-  </Accordion>
-  <Accordion icon="rectangle-terminal" title="Start the preview server">
-    1. Install the Mintlify CLI: `npm i -g mint`
-    2. Navigate to your docs directory and run: `mint dev`
-    3. Open `http://localhost:3000` to see your docs live!
-    
-    <Tip>Your preview updates automatically as you edit files.</Tip>
-  </Accordion>
-</AccordionGroup>
+<Steps>
+  <Step title="Install globally via npm">
+    ```bash
+    npm install -g @anthropic-ai/claude-code
+    ```
 
-### Step 2: Deploy your changes
+    Verify the installation:
+    ```bash
+    claude --version
+    ```
+  </Step>
 
-<AccordionGroup>
-  <Accordion icon="github" title="Install our GitHub app">
-    Install the Mintlify GitHub app from your [dashboard](https://dashboard.mintlify.com/settings/organization/github-app).
-    
-    Our GitHub app automatically deploys your changes to your docs site, so you don't need to manage deployments yourself.
-</Accordion>
-<Accordion icon="palette" title="Update your site name and colors">
-    For a first change, let's update the name and colors of your docs site.
+  <Step title="Authenticate">
+    Run `claude` from any directory. On first launch, Claude Code detects that no credentials are configured and prompts you to log in.
 
-    1. Open `docs.json` in your editor.
-    2. Change the `"name"` field to your project name.
-    3. Update the `"colors"` to match your brand.
-    4. Save and see your changes instantly at `http://localhost:3000`.
+    ```bash
+    claude
+    ```
 
-    <Tip>Try changing the primary color to see an immediate difference!</Tip>
-  </Accordion>
-</AccordionGroup>
+    **OAuth via claude.ai (recommended):** Follow the URL printed in the terminal to complete the OAuth flow in your browser. Your subscription entitles you to use Claude Code without managing API keys.
 
-### Step 3: Go live
+    **API key:** If you prefer to use an API key directly, set the `ANTHROPIC_API_KEY` environment variable before running `claude`:
 
-<Accordion icon="rocket" title="Publish your docs">
-  1. Commit and push your changes.
-  2. Your docs will update and be live in moments!
-</Accordion>
+    ```bash
+    export ANTHROPIC_API_KEY=sk-ant-...
+    claude
+    ```
+
+    <Note>
+      If both an OAuth session and `ANTHROPIC_API_KEY` are present, Claude Code uses the API key and skips the OAuth flow.
+    </Note>
+  </Step>
+
+  <Step title="Navigate to your project">
+    Claude Code works best when launched from your project root so it can read the files it needs.
+
+    ```bash
+    cd my-project
+    claude
+    ```
+  </Step>
+
+  <Step title="Ask Claude something">
+    Once the interactive session opens, type a prompt and press **Enter**:
+
+    ```
+    > explain what this codebase does
+    ```
+
+    Claude reads relevant files and replies in the terminal. You can continue the conversation, ask for edits, run commands, and more — all in the same session.
+  </Step>
+</Steps>
+
+## First non-interactive call
+
+Use the `-p` (or `--print`) flag to run a single prompt and print the result to stdout. This is useful for scripting or quick one-off queries:
+
+```bash
+claude -p "what files are in this directory?"
+```
+
+Output is written to stdout, making it easy to pipe into other tools:
+
+```bash
+claude -p "list all TODO comments in the codebase" > todos.txt
+```
+
+## Tips for effective use
+
+<Tip>
+  Start sessions from your project root. Claude Code uses your working directory as the base for all file operations.
+</Tip>
+
+- **Be specific about scope.** Tell Claude which files or directories are relevant if the codebase is large.
+- **Ask for plans before big changes.** Prompt Claude to outline what it intends to do before making edits across many files.
+- **Use non-interactive mode for automation.** The `-p` flag makes it straightforward to integrate Claude into shell scripts, Makefiles, or CI workflows.
+- **Resume sessions.** Use `claude --resume` to continue a previous conversation rather than starting over.
 
 ## Next steps
 
-Now that you have your docs running, explore these key features:
-
 <CardGroup cols={2}>
-
-<Card title="Write Content" icon="pen-to-square" href="/essentials/markdown">
-  Learn MDX syntax and start writing your documentation.
-</Card>
-
-<Card title="Customize style" icon="palette" href="/essentials/settings">
-  Make your docs match your brand perfectly.
-</Card>
-
-<Card title="Add code examples" icon="square-code" href="/essentials/code">
-  Include syntax-highlighted code blocks.
-</Card>
-
-<Card title="API documentation" icon="code" href="/api-reference/introduction">
-  Auto-generate API docs from OpenAPI specs.
-</Card>
-
+  <Card title="Installation" icon="download" href="/installation">
+    Full installation options including alternative package managers, Bedrock, and Vertex AI.
+  </Card>
+  <Card title="Interactive mode" icon="terminal" href="/usage/interactive-mode">
+    Learn the interactive REPL in depth.
+  </Card>
 </CardGroup>
-
-<Note>
-  **Need help?** See our [full documentation](https://mintlify.com/docs) or join our [community](https://mintlify.com/community).
-</Note>
